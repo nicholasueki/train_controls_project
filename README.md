@@ -1,32 +1,29 @@
-# Train Controls Project — Autonomous Model Train Control System
+# Autonomous Model Train
 
-> **Note:** Full project documentation is being added.
+A control system that runs a model train around a track by itself. It accelerates, holds a
+steady speed, and brakes into each station using sensor feedback, with nobody at the controls.
+Built for a mechatronics course.
 
-An embedded control system for a model train that automates speed regulation, station stopping, and route logic using sensor feedback and a microcontroller.
+## What it does
 
----
+- Runs the route with no manual input
+- Speeds up and slows down smoothly instead of jumping between settings
+- Knows where it is on the track from sensors, and stops at stations
+- Holds a steady speed on uphill and downhill sections
 
-## Objective
+## How it works
 
-Design a closed-loop train control system that handles autonomous operation — accelerating, cruising, decelerating into stops, and responding to track sensors — without manual input. The focus was on reliable state machine design and precise motor control under real hardware constraints.
+- A state machine on the microcontroller manages the modes: accelerate, cruise, brake, stop
+- Track sensors tell the train when it has reached a station or a known point
+- Motor speed is set with PWM, which is what makes the transitions gradual
+- Speed is corrected continuously from feedback rather than set once and hoped for
 
----
+## Tools
 
-## What I Built
+- Arduino programmed in C and C++
+- Track sensors for position
+- PWM motor control
 
-*(Full details coming — project documentation is being migrated to this repository.)*
+## Files
 
-Core components:
-- **State machine firmware** managing operational modes (accelerate, cruise, brake, stop)
-- **Track sensors** for position detection and station identification
-- **PWM motor control** for smooth speed transitions
-- **Closed-loop speed regulation** using feedback to maintain consistent velocity on varying grades
-
----
-
-## Tech Stack
-
-- **Microcontroller:** Arduino
-- **Control:** PWM motor drive, sensor-triggered state transitions
-- **Sensors:** IR / Hall effect for position detection
-- **Language:** C/C++
+- `train_Project_Proposal.docx` the original project proposal
